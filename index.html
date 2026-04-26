@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערך חימום כדורעף חופים - המאמנת</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: #fdf2f2;
+            background-image: linear-gradient(135deg, #fef3c7 25%, transparent 25%), 
+                              linear-gradient(225deg, #fef3c7 25%, transparent 25%), 
+                              linear-gradient(45deg, #fef3c7 25%, transparent 25%), 
+                              linear-gradient(315deg, #fef3c7 25%, #fdf2f2 25%);
+            background-position: 10px 0, 10px 0, 0 0, 0 0;
+            background-size: 20px 20px;
+            background-repeat: repeat;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .warmup-option {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.75rem;
+        }
+
+        .active-btn {
+            background-color: #1e40af !important;
+            color: white !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.25);
+        }
+
+        .exercise-card {
+            border-right: 5px solid #3b82f6;
+            background: white;
+            transition: all 0.2s;
+        }
+        
+        .exercise-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="p-2 md:p-8 min-h-screen flex items-center justify-center">
+
+    <div class="max-w-xl w-full glass-card overflow-hidden flex flex-col h-[92vh]">
+        
+        <!-- Header Section -->
+        <div class="bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500 p-6 text-center relative shrink-0">
+            <div class="absolute top-2 left-4 opacity-10 rotate-12">
+                <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+            </div>
+            <h1 class="text-white text-3xl font-extrabold mb-1">הלו מאמנת! 🏐</h1>
+            <p class="text-blue-50 text-sm font-medium opacity-90 italic">בנק רעיונות לחימום מקורי בלבד</p>
+        </div>
+
+        <!-- Sticky Navigation -->
+        <div class="sticky top-0 z-20 p-3 grid grid-cols-3 gap-2 bg-white/90 backdrop-blur-md border-b border-gray-100 shrink-0">
+            <button onclick="toggleWarmup('pro')" id="btn-pro" class="nav-btn active-btn py-3 px-1 rounded-2xl font-bold bg-white text-blue-900 border border-blue-50">
+                🏆 פרו
+            </button>
+            <button onclick="toggleWarmup('vision')" id="btn-vision" class="nav-btn py-3 px-1 rounded-2xl font-bold bg-white text-blue-900 border border-blue-50">
+                👁️ ריכוז
+            </button>
+            <button onclick="toggleWarmup('wind')" id="btn-wind" class="nav-btn py-3 px-1 rounded-2xl font-bold bg-white text-blue-900 border border-blue-50">
+                🌬️ רוח
+            </button>
+            <button onclick="toggleWarmup('skills')" id="btn-skills" class="nav-btn py-3 px-1 rounded-2xl font-bold bg-white text-blue-900 border border-blue-50">
+                🎾 סקילס
+            </button>
+            <button onclick="toggleWarmup('games')" id="btn-games" class="nav-btn py-3 px-1 rounded-2xl font-bold bg-white text-blue-900 border border-blue-50">
+                🎭 פאן
+            </button>
+            <button onclick="toggleWarmup('tips')" id="btn-tips" class="nav-btn py-3 px-1 rounded-2xl font-bold bg-white text-blue-900 border border-blue-50">
+                👩‍🏫 טיפים
+            </button>
+        </div>
+
+        <!-- Main Content (Scrollable) -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-5">
+            
+            <!-- Category: Pro -->
+            <div id="warmup-pro" class="warmup-option block">
+                <h2 class="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">
+                    <span class="bg-blue-600 text-white p-1 rounded">1</span> חימום גופני "חול עמוק"
+                </h2>
+                <div class="space-y-4">
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-blue-500">
+                        <h3 class="font-bold text-blue-800">ספרינט "גלגל עין"</h3>
+                        <p class="text-sm text-gray-600 italic">ריצה מקו הבסיס. המאמנת מראה מספר באצבעות, השחקן חייב לצעוק אותו תוך כדי ספרינט וצלילה בקו ה-3.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-blue-500">
+                        <h3 class="font-bold text-blue-800">מכרעיים "סביב השעון"</h3>
+                        <p class="text-sm text-gray-600 italic">לא רק קדימה: מכרע קדימה, הצידה, ואלכסון אחורה. בחול זה מחזק את המייצבים של הברך בצורה מושלמת.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-blue-500">
+                        <h3 class="font-bold text-blue-800">זחילת לטאה (Crawl)</h3>
+                        <p class="text-sm text-gray-600 italic">זחילה נמוכה מאוד קרוב לחול למשך 10 מטרים. חימום אגרסיבי לכתפיים ולליבה.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Vision & Reaction -->
+            <div id="warmup-vision" class="warmup-option">
+                <h2 class="text-xl font-bold text-amber-600 mb-4 flex items-center gap-2">
+                    <span class="bg-amber-500 text-white p-1 rounded">2</span> ריכוז ותגובה מהירה
+                </h2>
+                <div class="space-y-4">
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-amber-500">
+                        <h3 class="font-bold text-amber-800">תגובה לכדור טניס</h3>
+                        <p class="text-sm text-gray-600 italic">זוגות: אחד זורק כדור טניס קטן, השני חייב לתפוס ביד אחת (פעם ימין, פעם שמאל) לפני שהכדור נוגע בחול.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-amber-500">
+                        <h3 class="font-bold text-amber-800">צלילה בסימון</h3>
+                        <p class="text-gray-700 text-sm italic">המאמנת מצביעה על נקודה בחול – השחקן חייב לבצע "אינץ'" (צלילת חופים) לעבר הנקודה בלי כדור.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-amber-500">
+                        <h3 class="font-bold text-amber-800">מראה הפוכה</h3>
+                        <p class="text-gray-700 text-sm italic">זוג עומד אחד מול השני. כששחקן א' זז ימינה, שחקן ב' חייב לזוז שמאלה (ולהיפך). מחייב קשר עין רציף.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Wind & Elements -->
+            <div id="warmup-wind" class="warmup-option">
+                <h2 class="text-xl font-bold text-cyan-600 mb-4 flex items-center gap-2">
+                    <span class="bg-cyan-500 text-white p-1 rounded">3</span> חימום "תנאי שטח"
+                </h2>
+                <div class="space-y-4">
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-cyan-500">
+                        <h3 class="font-bold text-cyan-800">מעקב ברוח (Wind Tracking)</h3>
+                        <p class="text-sm text-gray-600 italic">המאמנת זורקת כדור גבוה מאוד (High Sky Ball). השחקן חייב להסתובב סביב עצמו פעמיים ואז לאתר את הכדור שזז ברוח ולתפוס אותו.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-cyan-500">
+                        <h3 class="font-bold text-cyan-800">חימום "סנוור"</h3>
+                        <p class="text-sm text-gray-600 italic">תרגול תפיסת כדורים כשהשמש מול הפנים - שימוש ביד אחת כ"מצחייה" תוך כדי תנועה.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Original Skills -->
+            <div id="warmup-skills" class="warmup-option">
+                <h2 class="text-xl font-bold text-emerald-600 mb-4 flex items-center gap-2">
+                    <span class="bg-emerald-500 text-white p-1 rounded">4</span> מיומנות מקורית (Skills)
+                </h2>
+                <div class="space-y-4">
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-emerald-500">
+                        <h3 class="font-bold text-emerald-800">Pepper "רק אגרופים"</h3>
+                        <p class="text-sm text-gray-600 italic">מסירות זוגות שבהן מותר להשתמש רק ב-Knuckles (אגרופים) או Poke (קצות אצבעות). מעלה את רמת הדיוק בטירוף.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-emerald-500">
+                        <h3 class="font-bold text-emerald-800">הקפצה "קמה ונופלת"</h3>
+                        <p class="text-sm text-gray-600 italic">להקפיץ כדור לבד, לרדת לשכיבה מלאה על הבטן ולקום בחזרה בלי שהכדור יפסיק לקפוץ.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-emerald-500">
+                        <h3 class="font-bold text-emerald-800">קונטרול בקונוסים</h3>
+                        <p class="text-sm text-gray-600 italic">הקפצה מעל קונוסים/חפצים בחול בזיגזג – שליטה בכדור תוך כדי שהרגליים "טובעות" בחול.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Fun -->
+            <div id="warmup-games" class="warmup-option">
+                <h2 class="text-xl font-bold text-pink-600 mb-4 flex items-center gap-2">
+                    <span class="bg-pink-500 text-white p-1 rounded">5</span> משחקי אנרגיה
+                </h2>
+                <div class="space-y-4">
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-pink-500">
+                        <h3 class="font-bold text-pink-800">תופסת זנבות (עם חולצות)</h3>
+                        <p class="text-sm text-gray-600 italic">שמים חולצה/גרב בתוך המכנס כ"זנב". כולם צריכים לנסות לחטוף זנבות לאחרים בתוך המגרש. חימום מטורף של שינויי כיוון.</p>
+                    </div>
+                    <div class="exercise-card p-4 rounded-xl shadow-sm border-pink-500">
+                        <h3 class="font-bold text-pink-800">מלך הדיג (Spikeball style)</h3>
+                        <p class="text-sm text-gray-600 italic">משחקון 1 על 1 בתוך ריבוע קטן מאוד. מותר רק מגע אחד. מאוד אינטנסיבי ומהיר.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Tips -->
+            <div id="warmup-tips" class="warmup-option">
+                <h2 class="text-xl font-bold text-indigo-600 mb-4 flex items-center gap-2">
+                    <span class="bg-indigo-500 text-white p-1 rounded">?</span> טיפים למאמנת
+                </h2>
+                <div class="bg-indigo-50 p-5 rounded-2xl border border-indigo-100">
+                    <ul class="space-y-3 text-sm text-indigo-900 leading-relaxed">
+                        <li>• <strong>הדרגתיות:</strong> תתחילי ב-5 דקות בלי כדור, אז 10 דקות עם כדור, ורק בסוף ניתורים מלאים.</li>
+                        <li>• <strong>מוזיקה:</strong> אם יש אפשרות, שימי מוזיקה קצבית בחימום – זה מעלה את הוייב של הבוגרים מיד.</li>
+                        <li>• <strong>בטיחות:</strong> תמיד תעשי סריקה בעיניים על החול לפני החימום (לחפש צדפים חדים או אבנים).</li>
+                        <li>• <strong>מטרת אימון:</strong> אם האימון היום הוא על הגשות, שלבי הגשות כבר בסוף החימום.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-100 p-4 text-center text-[10px] text-gray-400 font-bold tracking-widest uppercase">
+            Designed for the best coach on the beach 🏖️
+        </div>
+    </div>
+
+    <script>
+        function toggleWarmup(target) {
+            document.querySelectorAll('.warmup-option').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-btn');
+            });
+
+            document.getElementById('warmup-' + target).style.display = 'block';
+            document.getElementById('btn-' + target).classList.add('active-btn');
+        }
+    </script>
+
+</body>
+</html>
